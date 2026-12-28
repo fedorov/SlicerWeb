@@ -1,0 +1,12 @@
+{
+ "date": "2026-12-17T23:19:10+00:00",
+ "slicerweb": {
+  "commit": "3cc6f724f399ae65a37dbe306e4a8b5765c5861d",
+  "modified": true
+ },
+ "application": {
+  "name": "Slicer/slicerweb-app",
+  "commit": "7a5984deeb048fe7b12b7db37426291afef7a799",
+  "modified": true
+ }
+}
