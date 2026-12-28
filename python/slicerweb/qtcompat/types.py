@@ -973,6 +973,27 @@ class QSettings(QObject):
         if self._store is not None:
             self._store.endGroup()
 
+    # An array is kept as Qt keeps it: <prefix>/size, <prefix>/1/<key>, <prefix>/2/<key>...
+    def beginReadArray(self, prefix):
+        self.beginGroup(prefix)
+        size = int(self.value("size", 0) or 0)
+        self.beginGroup("1")
+        return size
+
+    def beginWriteArray(self, prefix, size=-1):
+        self.beginGroup(prefix)
+        if size >= 0:
+            self.setValue("size", size)
+        self.beginGroup("1")
+
+    def setArrayIndex(self, i):
+        self.endGroup()
+        self.beginGroup(str(int(i) + 1))
+
+    def endArray(self):
+        self.endGroup()
+        self.endGroup()
+
     def allKeys(self):
         return [] if self._store is None else self._store.allKeys()
 

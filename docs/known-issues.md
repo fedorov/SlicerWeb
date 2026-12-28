@@ -189,6 +189,24 @@ image). Until that is found, closing a scene does not free the memory of what it
 statics of VTK and ITK, the registered factories - not files, and none of it is released by
 Emscripten once taken.
 
+## DICOM: what the plugins cannot load here
+
+DICOM files are loaded with Slicer's own DICOM plugins (`python/slicerweb/dicom.py`), over a
+database with the interface and the tables of CTK's (`python/slicerweb/dicom_database.py`; `sqlite3`
+and pydicom in place of Qt and DCMTK). What is not there:
+
+- **Segmentations, parametric maps and structured reports** (SEG, PM, TID 1500) are recognized, and
+  the user is told that they cannot be loaded: their plugins run the programs of dcmqi, which is not
+  built for WebAssembly.
+- **RT objects** need the DICOM modules of SlicerRT (below).
+- **The DICOM browser**, export to DICOM, and DICOMweb and DIMSE transfers: the desktop's DICOM
+  module is Qt widgets of CTK. Files are opened with the buttons of the Data panel, and what the
+  plugins think surest is loaded: there is no list of the other ways to load a series ("Advanced").
+- **The database is in memory**, and lasts as long as the page.
+- **MultiVolumeImporterPlugin** is left out: it needs the node class of an extension.
+- **Time points in one series** that no plugin tells apart are loaded as one volume, with a warning
+  that the slices are not equally spaced.
+
 ## SlicerRT is built without Plastimatch and without DICOM
 
 Neither Plastimatch nor DCMTK is built for WebAssembly, so the SlicerRT wheel holds the modules that

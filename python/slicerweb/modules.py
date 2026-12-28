@@ -412,6 +412,10 @@ class ModuleManager:
         """Register a loadable module descriptor (used by extensions)."""
         self._descriptors[descriptor.name] = descriptor
 
+    def modulePaths(self):
+        """Where scripted modules are looked for."""
+        return list(self._modulePaths)
+
     def addModulePath(self, path):
         """Add a directory (or .py file) containing scripted modules (like Slicer's additional module paths)."""
         if path not in self._modulePaths:

@@ -213,6 +213,13 @@ class qSlicerSubjectHierarchyPluginHandler:
 
     _instance = None
 
+    # What the name of a patient or a study in the tree says beside its name or description (the
+    # defaults of the desktop's settings; the DICOM plugins ask for them)
+    displayPatientIDInSubjectHierarchyItemName = True
+    displayPatientBirthDateInSubjectHierarchyItemName = True
+    displayStudyIDInSubjectHierarchyItemName = True
+    displayStudyDateInSubjectHierarchyItemName = True
+
     def __init__(self):
         self._plugins = []
 

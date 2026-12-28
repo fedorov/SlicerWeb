@@ -24,10 +24,10 @@ another layout; all the arguments are listed in [docs/embedding.md](docs/embeddi
 
 - **Views**: slice and 3D views with Slicer's own interactor styles, the layouts of
   `vtkMRMLLayoutNode`, crosshair, slice intersections, orientation markers, linked views.
-- **Data**: NRRD, NIfTI, MetaImage, VTK/VTP, STL/OBJ/PLY, `.mrml` and `.mrb` scenes, markups,
-  segmentations, transforms (including HDF5), tables, colour tables — read and written by the same
-  storage nodes as the desktop. Drag a file onto the window, or load one of Slicer's sample data
-  sets.
+- **Data**: DICOM images (through Slicer's DICOM plugins), NRRD, NIfTI, MetaImage, VTK/VTP,
+  STL/OBJ/PLY, `.mrml` and `.mrb` scenes, markups, segmentations, transforms (including HDF5),
+  tables, colour tables — read and written by the same storage nodes as the desktop.
+  Drag a file onto the window, or load one of Slicer's sample data sets.
 - **Modules**: Volumes, Models, Markups, Segmentations, Segment Editor, Volume Rendering,
   Transforms, Crop Volume, Colors, Terminologies, Tables, Plots, Sequences, Scene Views, Texts and
   Data, each with a web GUI over the module's own logic. Python scripted modules run through a

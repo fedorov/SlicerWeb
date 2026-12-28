@@ -248,7 +248,7 @@ async function createFolder() {
     @dragover.prevent="dragOver = true" @dragleave="dragOver = false" @drop.prevent="onDrop">
     <div class="flex flex-wrap gap-1 p-2">
       <button type="button" class="sw-data-btn" title="Load files" @click="fileInput?.click()"><FileUp :size="15" />Files</button>
-      <button type="button" class="sw-data-btn" title="Load a folder (e.g. a DICOM series)" @click="folderInput?.click()"><FolderOpen :size="15" />Folder</button>
+      <button type="button" class="sw-data-btn" title="Load a folder (e.g. of DICOM files)" @click="folderInput?.click()"><FolderOpen :size="15" />Folder</button>
       <button type="button" class="sw-data-btn" title="Load from URL" @click="loadUrl"><Link :size="15" />URL</button>
       <div class="relative">
         <button type="button" class="sw-data-btn" title="Sample data" @click="sampleOpen = !sampleOpen"><Database :size="15" />Samples</button>

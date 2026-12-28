@@ -65,6 +65,30 @@ def installed(name):
         return True
 
 
+class OptionalModuleNotFoundError(ModuleNotFoundError):
+    """A package is missing that the call can do without: the page tries to install it, and runs the
+    call again even where it could not (bridge.ts tells this error by its name)."""
+
+
+#: Packages asked for with require_optional
+_optional = set()
+
+
+def require_optional(name):
+    """Whether a package is there, after having the page try to install it.
+
+    The first time a missing package is asked for, this raises OptionalModuleNotFoundError, which
+    ends the call; the page installs the package if it can and runs the call again. If the package
+    is still missing then, the answer is False. Call it before anything that must not be done twice.
+    """
+    if installed(name):
+        return True
+    if name in _optional:
+        return False
+    _optional.add(name)
+    raise OptionalModuleNotFoundError(f"No module named '{name}'", name=name)
+
+
 #: Packages the page has already been asked for, so that it is asked once.
 _requested = set()
 

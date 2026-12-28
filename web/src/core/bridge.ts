@@ -117,10 +117,12 @@ abstract class BridgeBase implements SlicerBridge {
       }
       const response = JSON.parse(raw);
       if (!("error" in response)) return response.result as T;
-      const missing = response.type === "ModuleNotFoundError" ? /No module named '([^']+)'/.exec(response.error)?.[1] : undefined;
+      // (OptionalModuleNotFoundError: the call can do without the package, and is run again anyway)
+      const optional = response.type === "OptionalModuleNotFoundError";
+      const missing = optional || response.type === "ModuleNotFoundError" ? /No module named '([^']+)'/.exec(response.error)?.[1] : undefined;
       if (missing && this.missingModuleHandler && !tried.has(missing) && tried.size < 5) {
         tried.add(missing);
-        if (await this.missingModuleHandler(missing)) continue;
+        if ((await this.missingModuleHandler(missing)) || optional) continue;
       }
       throw new BridgeError(response.error, response.type);
     }

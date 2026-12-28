@@ -46,6 +46,14 @@ def _setup_colors(module, app, logic):
     module.widgetRepresentation = widgetRepresentation
 
 
+def _setup_sequences(module, app, logic):
+    # qSlicerSequencesModule: the desktop has a toolbar that plays the sequence it is given. Here a
+    # sequence is played in the panel of the module, which offers the browsers of the scene, so
+    # there is no toolbar to point at one (DICOMImageSequencePlugin does, for what it loaded).
+    module.setToolBarActiveBrowserNode = lambda browserNode: None
+    module.showSequenceBrowser = lambda browserNode: None
+
+
 def _import_python_lib(name):
     def setup(module, app, logic):
         try:
@@ -83,7 +91,7 @@ def CORE_MODULES():
         M("Segmentations", logicClass="vtkSlicerSegmentationsModuleLogic", categories=[""],
           dependencies=["Terminologies"], webWidget="segmentations",
           helpText='The segments of a segmentation: what they are called, what colour they are and which of them are shown. Painting them is done in Segment Editor.'),
-        M("Sequences", logicClass="vtkSlicerSequencesLogic", categories=["Sequences"],
+        M("Sequences", logicClass="vtkSlicerSequencesLogic", categories=["Sequences"], setup=_setup_sequences,
           helpText='A sequence is a series of nodes, one per time point. A browser plays it: it keeps a proxy node at the item it stands on, and that is what the views show.'),
         M("SceneViews", title="Scene Views", logicClass="vtkSlicerSceneViewsModuleLogic", categories=[""],
           dependencies=["Sequences"], hidden=True,

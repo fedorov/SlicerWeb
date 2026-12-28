@@ -108,11 +108,12 @@ class SlicerWebApplication:
         if not hasattr(slicer.modules, "DataProbeInstance"):
             slicer.modules.DataProbeInstance = type("DataProbeInstance", (), {"infoWidget": None})()
 
-        from . import cli_modules, downloads, packages
+        from . import cli_modules, dicom, downloads, packages
 
         cli_modules.install()
         downloads.install()
         packages.install()
+        dicom.install()
 
         # Reloading a module is done the way this application loads them; slicer.util's own way
         # rebuilds the GUI with Qt calls that do not exist here.

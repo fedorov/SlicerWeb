@@ -303,6 +303,14 @@ def main():
             ("Loadable/SubjectHierarchy/Widgets/Python/SubjectHierarchyPlugins", "SubjectHierarchyPlugins"),
             ("Loadable/Segmentations/EditorEffects/Python/SegmentEditorEffects", "SegmentEditorEffects")):
         w.add_tree(os.path.join(modules_src, package_dir), f"{scripted}/{package}", exclude=not_installed)
+    # The DICOM plugins and the package they are written with (slicerweb/dicom.py runs them). The
+    # DICOM module itself is left out: it is the desktop's DICOM browser, which is Qt widgets of CTK.
+    w.add_tree(os.path.join(modules_src, "Scripted/DICOMLib"), f"{scripted}/DICOMLib",
+               exclude=lambda rel: not rel.endswith(".py") or os.sep in rel)
+    for plugin in sorted(glob.glob(os.path.join(modules_src, "Scripted/DICOMPlugins/*.py"))):
+        # (the MultiVolume plugin needs the node class of an extension that desktop Slicer comes with)
+        if os.path.basename(plugin) != "MultiVolumeImporterPlugin.py":
+            w.add_file(plugin, f"{scripted}/{os.path.basename(plugin)}")
     w.write(args.out)
 
     # ---------------------------------------------------------------- slicerweb runtime (pure Python)

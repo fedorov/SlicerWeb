@@ -209,15 +209,21 @@ class IOManager:
     def loadFiles(self, fileNames, properties=None, userMessages=None):
         """Load files selected in the web page (fileType is determined from the extension).
 
-        DICOM files (.dcm) given together are loaded as one series. Returns loaded node IDs.
+        DICOM files are loaded with the DICOM plugins (slicerweb.dicom): each series, and each part
+        of one that a plugin tells apart, becomes a node. Returns loaded node IDs.
         What the user should know about the loading - a file that nothing reads, what a reader
         reports - is added to *userMessages*.
         """
         properties = properties or {}
         fileNames = [str(f) for f in fileNames]
+        from . import dicom as dicom_plugins
+
+        loadedIDs, fileNames = dicom_plugins.loadFiles(
+            fileNames, properties, lambda text, error=True: self._addMessage(userMessages, text, error))
+        # Those the plugins leave are not DICOM, unless pydicom could not be installed: these are
+        # read together, as one volume
         dicom = [f for f in fileNames if _lower_ext(f) in (".dcm", ".ima", "")]
         others = [f for f in fileNames if f not in dicom]
-        loadedIDs = []
         if dicom:
             nodes = vtk.vtkCollection()
             props = dict(properties, fileName=dicom[0], fileNames=dicom, singleFile=False)

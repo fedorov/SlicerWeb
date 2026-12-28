@@ -72,7 +72,9 @@ class Settings:
         self.sync()
 
     def allKeys(self):
-        return list(self._values.keys())
+        """The keys of the current group and of the groups in it, as they are named from there."""
+        prefix = "/".join(self._groups) + "/" if self._groups else ""
+        return [k[len(prefix):] for k in self._values if k.startswith(prefix)]
 
     def childKeys(self):
         prefix = "/".join(self._groups) + "/" if self._groups else ""

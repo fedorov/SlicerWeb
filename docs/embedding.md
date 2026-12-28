@@ -72,7 +72,7 @@ await slicerWebApp.bridge.call("loadFiles", [[path]]);
 const [scene] = await slicerWebApp.writeFiles([new File([blob], "case42.mrb")]);
 await slicerWebApp.bridge.call("loadFiles", [[scene]]);
 
-// several files that belong together (a volume and its segmentation, a DICOM series)
+// several files that belong together (a volume and its segmentation, the files of a DICOM folder)
 await slicerWebApp.bridge.call("loadFiles", [[volumePath, segmentationPath]]);
 ```
 
@@ -85,7 +85,11 @@ await fetch("/cases/42/scene", { method: "PUT", body: mrb }); // use a web reque
 ```
 
 `loadFiles` reads what the extension says it is - volumes, models, markups, segmentations,
-transforms, tables, and `.mrml`/`.mrb` scenes - and returns the IDs of the nodes it added.
+transforms, tables, and `.mrml`/`.mrb` scenes - and returns the IDs of the nodes it added. DICOM
+files are told by what is in them and go through Slicer's DICOM plugins, whatever they are called:
+give the files of one or more series in one call, in any order, and each series becomes a node.
+The first DICOM file has the page install pydicom from PyPI; where it cannot, all the DICOM files of
+the call are read as one volume, with a warning.
 `downloadFile` reports progress through its `onProgress` option, and `saveFileToDisk(path)` offers a
 file of the application's file system to the visitor as a download. A file that module code writes
 next to files the visitor chose (with `writeFiles`, the Data panel or a module's file selector) is

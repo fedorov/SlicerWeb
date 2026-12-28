@@ -71,6 +71,11 @@ are added too: the small ones of them that the extension's Python code imports a
 inside a function, as ImportMimics imports pydicom only when it reads an image - are listed by
 `scripts/make_wheels.py` (`BUNDLED_PACKAGES`, for example pydicom and Pillow).
 
+**DICOM plugins.** A DICOM plugin written in Python works as on the desktop: a file beside the
+extension's scripted modules, whose class of the same name puts the plugin in
+`slicer.modules.dicomPlugins`. It is found the next time DICOM files are opened. One that needs a
+C++ class built with `Slicer_BUILD_DICOM_SUPPORT`, or a program, does not work here.
+
 ### How an extension is built
 
 Every extension is built as Slicer's extension build builds it, with nothing specific to one
