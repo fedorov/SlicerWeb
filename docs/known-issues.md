@@ -193,7 +193,7 @@ Emscripten once taken.
 
 DICOM files are loaded with Slicer's own DICOM plugins (`python/slicerweb/dicom.py`), over a
 database with the interface and the tables of CTK's (`python/slicerweb/dicom_database.py`; `sqlite3`
-and pydicom in place of Qt and DCMTK). What is not there:
+and pydicom in place of Qt and DCMTK). What is planned is in [dicom.md](dicom.md). What is not there:
 
 - **Segmentations, parametric maps and structured reports** (SEG, PM, TID 1500) are recognized, and
   the user is told that they cannot be loaded: their plugins run the programs of dcmqi, which is not
